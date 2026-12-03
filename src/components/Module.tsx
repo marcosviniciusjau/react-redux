@@ -42,6 +42,7 @@ export function Module({ moduleIndex, title, amountOfLessons }: ModuleProps) {
                 currentLessonIndex === lessonIndex;
               return (
                 <Lesson
+                  lessonId={lesson.id}
                   key={lesson.id}
                   title={lesson.title}
                   duration={lesson.duration}

@@ -7,9 +7,10 @@ interface Course {
     id: number;
     title: string;
     lessons: Array<{
-      id: number;
+      id: string;
       title: string;
       duration: string;
+      isWatched?: boolean;
     }>;
   }>
 }
@@ -21,6 +22,8 @@ export interface PlayerState {
   isLoading: boolean;
 
   play: (moduleAndLessonIndex: [number, number]) => void;
+  markAsWatched: (lessonId: string) => Promise<void>;
+  unMarkAsWatched: (lessonId: string) => Promise<void>;
   next: () => void;
   load: () => Promise<void>;
 }
@@ -31,6 +34,44 @@ export const useStore = create<PlayerState>((set, get) => {
     currentModuleIndex: 0,
     currentLessonIndex: 0,
     isLoading: true,
+
+    markAsWatched: async (lessonId) => {
+      const course = get().course;
+
+      if (!course) {
+        return;
+      }
+
+      const modules = course.modules.map((module) => ({
+        ...module,
+        lessons: module.lessons.map((lesson) =>
+          lesson.id === lessonId ? { ...lesson, isWatched: true } : lesson,
+        ),
+      }));
+
+      const response = await api.patch(`/courses/${course.id}`, { modules });
+
+      set({ course: response.data });
+    },
+
+     unMarkAsWatched: async (lessonId: string) => {
+      const course = get().course;
+
+      if (!course) {
+        return;
+      }
+
+      const modules = course.modules.map((module) => ({
+        ...module,
+        lessons: module.lessons.map((lesson) =>
+          lesson.id === lessonId ? { ...lesson, isWatched: false } : lesson,
+        ),
+      }));
+
+      const response = await api.patch(`/courses/${course.id}`, { modules });
+
+      set({ course: response.data });
+    },
 
     load: async () => {
       set({ isLoading: true })
@@ -55,8 +96,11 @@ export const useStore = create<PlayerState>((set, get) => {
       const nextLessonIndex = currentLessonIndex + 1;
       const nextLesson = course?.modules[currentModuleIndex]
         .lessons[nextLessonIndex];
+      const currentLesson = course?.modules[currentModuleIndex]
+        .lessons[currentLessonIndex];
       if (nextLesson) {
         set({ currentLessonIndex: nextLessonIndex })
+        get().markAsWatched(currentLesson!.id)
       } else {
         const nextModuleIndex = currentModuleIndex + 1;
         const nextModule = course?.modules[nextModuleIndex];
