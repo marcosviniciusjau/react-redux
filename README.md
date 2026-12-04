@@ -6,7 +6,9 @@ A video course player built with React and TypeScript. Browse lessons by module,
 
 - Course content organized into collapsible modules and lessons.
 - YouTube video playback with automatic navigation to the next lesson when a video ends.
-- Lesson progress tracking, persisted through a local JSON Server API.
+- Click a lesson's status icon to mark it as watched; click it again to mark it as unwatched. The icon changes to reflect its status.
+- The currently selected lesson is highlighted, and its title appears in bold in the lesson list.
+- Lesson progress is persisted through a local JSON Server API.
 - A dark interface with a module-based course layout, styled with Tailwind CSS.
 - Zustand state management for the active course, module, lesson, and watched status.
 
@@ -51,3 +53,14 @@ In a second terminal, run:
 ```bash
 npm run dev
 ```
+
+Open the local URL printed by Vite in your browser. The app expects the API to be available at `http://localhost:3000`.
+
+## Using the Player
+
+- Expand a module to browse its lessons.
+- Select a lesson to play its YouTube video.
+- Use the lesson status icon to mark a lesson as watched or toggle it back to unwatched.
+- The active lesson is shown in bold in the lesson list.
+- When a video ends, the player automatically advances to the next lesson.
+

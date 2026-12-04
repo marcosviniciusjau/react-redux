@@ -34,7 +34,7 @@ export function Lesson({
       data-watched={isWatched}
       data-current={isCurrent}
       className={
-        "flex items-center gap-3 text-sm data-[watched=true]:text-emerald-400 data-[current=true]:font-medium bold enable:hover:text-zinc-100"
+        "flex items-center gap-3 text-sm data-[watched=true]:text-emerald-400 data-[current=true]:font-bold enable:hover:text-zinc-100"
       }
     >
       {isWatched ? (
