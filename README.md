@@ -64,3 +64,5 @@ Open the local URL printed by Vite in your browser. The app expects the API to b
 - The active lesson is shown in bold in the lesson list.
 - When a video ends, the player automatically advances to the next lesson.
 
+
+https://github.com/user-attachments/assets/e7a833b1-735a-403c-9ad1-b6f069049ec1
